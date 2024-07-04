@@ -23,8 +23,7 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import QtGSettings
 import Liri.Device as Device
 import Liri.Settings
@@ -46,8 +45,8 @@ ModulePage {
         title: qsTr("Operating System")
         width: page.width
 
-        FluidControls.ListItem {
-            leftItem: FluidControls.Icon {
+        Fluid.ListItem {
+            leftItem: Fluid.Icon {
                 name: Device.LocalDevice.osRelease.logoIconName
                 size: 24
 
@@ -81,32 +80,32 @@ ModulePage {
             }
         }
 
-        FluidControls.ListItem {
+        Fluid.ListItem {
             text: qsTr("Open Web site...")
             visible: Device.LocalDevice.osRelease.homeUrl.toString() !== ""
             onClicked: Qt.openUrlExternally(Device.LocalDevice.osRelease.homeUrl)
         }
 
-        FluidControls.ListItem {
+        Fluid.ListItem {
             text: qsTr("Obtain Support...")
             visible: Device.LocalDevice.osRelease.supportUrl.toString() !== ""
             onClicked: Qt.openUrlExternally(Device.LocalDevice.osRelease.supportUrl)
         }
 
-        FluidControls.ListItem {
+        Fluid.ListItem {
             text: qsTr("Report a Bug...")
             visible: Device.LocalDevice.osRelease.bugReportUrl.toString() !== ""
             onClicked: Qt.openUrlExternally(Device.LocalDevice.osRelease.bugReportUrl)
         }
 
-        FluidControls.ListItem {
+        Fluid.ListItem {
             text: qsTr("Privacy Policy...")
             visible: Device.LocalDevice.osRelease.privacyPolicyUrl.toString() !== ""
             onClicked: Qt.openUrlExternally(Device.LocalDevice.osRelease.privacyPolicyUrl)
         }
     }
 
-    FluidControls.SnackBar {
+    Fluid.SnackBar {
         id: snackBar
     }
 }

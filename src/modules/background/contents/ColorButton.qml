@@ -22,10 +22,10 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Dialogs
+import Fluid as Fluid
 
-Button {
+Fluid.Button {
     id: button
 
     property alias color: dialog.color

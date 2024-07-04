@@ -23,9 +23,8 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
 Item {
     id: moduleContainer
@@ -36,7 +35,7 @@ Item {
 
     implicitWidth: Math.max(parent.width, pane.width)
     implicitHeight: pane.height +
-                    (window.wideAspectRatio ? (FluidControls.Units.smallSpacing * 4) : 0)
+                    (window.wideAspectRatio ? (Fluid.Units.smallSpacing * 4) : 0)
 
     visible: titleLabel.visible || column.children.length > 1
 
@@ -45,7 +44,7 @@ Item {
 
         anchors.centerIn: parent
 
-        implicitWidth: window.wideAspectRatio ? parent.width - (FluidControls.Units.largeSpacing * 4) : parent.width
+        implicitWidth: window.wideAspectRatio ? parent.width - (Fluid.Units.largeSpacing * 4) : parent.width
         implicitHeight: column.implicitHeight + divider.height
 
         Column {
@@ -55,14 +54,14 @@ Item {
             anchors.top: parent.top
             anchors.right: parent.right
 
-            FluidControls.Subheader {
+            Fluid.Subheader {
                 id: titleLabel
                 textColor: Material.accent
                 visible: text !== ""
             }
         }
 
-        FluidControls.ThinDivider {
+        Fluid.ThinDivider {
             id: divider
 
             anchors.left: parent.left

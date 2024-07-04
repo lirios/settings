@@ -24,11 +24,10 @@
 import QtQuick
 import QtQuick.Window
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
-Button {
+Fluid.Button {
     id: selector
 
     readonly property real aspectRatio: Screen.width / Screen.height
@@ -65,7 +64,7 @@ Button {
             }
         }
 
-        FluidControls.SubheadingLabel {
+        Fluid.SubheadingLabel {
             id: label
             text: selector.text
 

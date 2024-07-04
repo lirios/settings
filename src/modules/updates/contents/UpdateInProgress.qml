@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings
 import Liri.Settings.Updates
 
@@ -34,11 +33,11 @@ ModuleContainer {
         }
     }
 
-    FluidControls.ListItem {
+    Fluid.ListItem {
         id: progressItem
 
-        icon.source: FluidControls.Utils.iconUrl("device/system_security_update_warning")
-        secondaryItem: ProgressBar {
+        icon.source: Fluid.Utils.iconUrl("device/system_security_update_warning")
+        secondaryItem: Fluid.ProgressBar {
             id: progressBar
 
             anchors.verticalCenter: parent.verticalCenter

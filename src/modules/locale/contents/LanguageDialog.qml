@@ -23,11 +23,10 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Locale
 
-Dialog {
+Fluid.Dialog {
     id: langDialog
 
     property string selectedCode: ""
@@ -45,7 +44,7 @@ Dialog {
     leftPadding: 0
     rightPadding: 0
 
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: Fluid.Dialog.Ok | Fluid.Dialog.Cancel
 
     onOpened: {
         langDialog.selectedCode = localeSettings.language;
@@ -56,15 +55,15 @@ Dialog {
         localeSettings.language = langDialog.selectedCode;
     }
 
-    ButtonGroup {
+    Fluid.ButtonGroup {
         id: buttonGroup
     }
 
     ColumnLayout {
         anchors.fill: parent
 
-        Pane {
-            TextField {
+        Fluid.Pane {
+            Fluid.TextField {
                 id: searchField
                 placeholderText: qsTr("Search a language")
                 width: parent.width
@@ -74,7 +73,7 @@ Dialog {
             Layout.fillWidth: true
         }
 
-        ScrollView {
+        Fluid.ScrollView {
             clip: true
 
             Layout.fillWidth: true
@@ -93,7 +92,7 @@ Dialog {
                     checked: model.code === langDialog.selectedCode
                     onClicked: langDialog.selectedCode = model.code
 
-                    ButtonGroup.group: buttonGroup
+                    Fluid.ButtonGroup.group: buttonGroup
                 }
             }
         }

@@ -23,9 +23,8 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import QtGSettings
 import Liri.Settings
 import Liri.Settings.Keyboard
@@ -68,7 +67,7 @@ ModulePage {
         id: addDialog
     }
 
-    ScrollView {
+    Fluid.ScrollView {
         anchors.fill: parent
         clip: true
 
@@ -77,9 +76,9 @@ ModulePage {
                 title: qsTr("Model and Test")
                 width: page.width
 
-                FluidControls.ListItem {
+                Fluid.ListItem {
                     text: qsTr("Model")
-                    rightItem: ComboBox {
+                    rightItem: Fluid.ComboBox {
                         id: modelComboBox
                         anchors.centerIn: parent
                         model: keyboardData.models
@@ -102,12 +101,12 @@ ModulePage {
                     }
                 }
 
-                Control {
+                Fluid.Control {
                     width: parent.width
                     height: contentItem.implicitHeight + topPadding + bottomPadding
-                    padding: FluidControls.Units.smallSpacing * 2
+                    padding: Fluid.Units.smallSpacing * 2
 
-                    contentItem: TextField {
+                    contentItem: Fluid.TextField {
                         implicitWidth: parent.width
                         placeholderText: qsTr("Type to test the layout...")
                     }
@@ -121,10 +120,10 @@ ModulePage {
                 Repeater {
                     model: layoutModel
 
-                    FluidControls.ListItem {
+                    Fluid.ListItem {
                         text: model.label
                         subText: model.variant || qsTr("No variant")
-                        rightItem: Button {
+                        rightItem: Fluid.Button {
                             anchors.centerIn: parent
                             text: qsTr("Remove")
                             flat: true
@@ -145,8 +144,8 @@ ModulePage {
                     }
                 }
 
-                FluidControls.ListItem {
-                    icon.source: FluidControls.Utils.iconUrl("content/add")
+                Fluid.ListItem {
+                    icon.source: Fluid.Utils.iconUrl("content/add")
                     text: qsTr("Add layout...")
                     onClicked: addDialog.open()
                 }

@@ -22,11 +22,10 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
-FluidControls.Page {
+Fluid.Page {
     property alias message: errorView.message
 
     Material.background: window.wideAspectRatio ? "#f3f3f3" : "white"

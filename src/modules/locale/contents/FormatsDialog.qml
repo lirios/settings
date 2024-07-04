@@ -26,10 +26,10 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Locale
 
-Dialog {
+Fluid.Dialog {
     id: formatsDialog
 
     property string selectedCode: ""
@@ -45,7 +45,7 @@ Dialog {
 
     modal: true
 
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: Fluid.Dialog.Ok | Fluid.Dialog.Cancel
 
     onOpened: {
         formatsDialog.selectedCode = localeSettings.region;
@@ -63,13 +63,13 @@ Dialog {
 
     Row {
         anchors.fill: parent
-        spacing: FluidControls.Units.smallSpacing * 2
+        spacing: Fluid.Units.smallSpacing * 2
 
         ColumnLayout {
             width: parent.width * 0.4
             height: parent.height
 
-            TextField {
+            Fluid.TextField {
                 id: searchField
                 placeholderText: qsTr("Search a language")
                 focus: true
@@ -77,7 +77,7 @@ Dialog {
                 Layout.fillWidth: true
             }
 
-            ScrollView {
+            Fluid.ScrollView {
                 clip: true
 
                 Layout.fillWidth: true
@@ -99,7 +99,7 @@ Dialog {
                             formatsDialog.selectedLocale = Qt.locale(formatsDialog.selectedCode);
                         }
 
-                        ButtonGroup.group: buttonGroup
+                        Fluid.ButtonGroup.group: buttonGroup
                     }
                 }
             }
@@ -108,70 +108,70 @@ Dialog {
         GridLayout {
             columns: 2
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Dates")
                 color: Material.secondaryTextColor
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            Label {
+            Fluid.Label {
                 wrapMode: Text.WordWrap
                 text: selectedLocale ? qsTr("%1 (%2)").arg(Qt.formatDate(new Date(), selectedLocale.dateFormat(Locale.ShortFormat))).arg(selectedLocale.dateFormat(1)) : ""
 
                 Layout.fillWidth: true
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Times")
                 color: Material.secondaryTextColor
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            Label {
+            Fluid.Label {
                 wrapMode: Text.WordWrap
                 text: selectedLocale ? qsTr("%1 (%2)").arg(Qt.formatTime(new Date(), selectedLocale.timeFormat(Locale.ShortFormat))).arg(selectedLocale.timeFormat(1)) : ""
 
                 Layout.fillWidth: true
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Dates and Times")
                 color: Material.secondaryTextColor
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            Label {
+            Fluid.Label {
                 wrapMode: Text.WordWrap
                 text: selectedLocale ? qsTr("%1 (%2)").arg(Qt.formatDateTime(new Date(), selectedLocale.dateTimeFormat(Locale.ShortFormat))).arg(selectedLocale.dateTimeFormat(1)) : ""
 
                 Layout.fillWidth: true
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Numbers")
                 color: Material.secondaryTextColor
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            Label {
+            Fluid.Label {
                 wrapMode: Text.WordWrap
                 text: selectedLocale ? Number(123456789.00).toLocaleString(selectedLocale) : ""
 
                 Layout.fillWidth: true
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Measurement")
                 color: Material.secondaryTextColor
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            Label {
+            Fluid.Label {
                 wrapMode: Text.WordWrap
                 text: {
                     if (!selectedLocale)
@@ -194,14 +194,14 @@ Dialog {
                 }
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Currency")
                 color: Material.secondaryTextColor
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            Label {
+            Fluid.Label {
                 wrapMode: Text.WordWrap
                 text: selectedLocale ? selectedLocale.currencySymbol(Locale.CurrencyDisplayName) : ""
 

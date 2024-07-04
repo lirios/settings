@@ -23,9 +23,8 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Background
 
 Item {
@@ -35,7 +34,7 @@ Item {
     property url pictureUrl
     property string fillMode
 
-    ScrollView {
+    Fluid.ScrollView {
         id: scrollView
 
         anchors.fill: parent
@@ -76,7 +75,7 @@ Item {
                     asynchronous: true
                     cache: false
 
-                    BusyIndicator {
+                    Fluid.BusyIndicator {
                         anchors.centerIn: parent
                         running: parent.status == Image.Loading
                     }
@@ -103,7 +102,7 @@ Item {
     }
 
     /*
-    Pane {
+    Fluid.Pane {
         GridLayout {
             anchors.centerIn: parent
             columns: 2
@@ -113,7 +112,7 @@ Item {
                 horizontalAlignment: Qt.AlignRight
             }
 
-            ComboBox {
+            Fluid.ComboBox {
                 model: [
                     qsTr("Stretched"),
                     qsTr("Scaled"),

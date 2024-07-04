@@ -23,20 +23,19 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Keyboard
 
-Dialog {
+Fluid.Dialog {
     id: addDialog
 
-    parent: ApplicationWindow.contentItem
+    parent: Fluid.ApplicationWindow.contentItem
     x: (parent.width - width) / 2
     y: (parent.height - height) / 2
 
     focus: true
     modal: true
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: Fluid.Dialog.Ok | Fluid.Dialog.Cancel
 
     onAccepted: {
         var layout = keyboardData.layouts[layoutComboBox.currentIndex];
@@ -60,19 +59,19 @@ Dialog {
 
     ColumnLayout {
         id: mainLayout
-        spacing: FluidControls.Units.largeSpacing
+        spacing: Fluid.Units.largeSpacing
 
         GridLayout {
             rows: 2
             columns: 2
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Layout:")
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            ComboBox {
+            Fluid.ComboBox {
                 id: layoutComboBox
                 model: keyboardData.layouts
                 textRole: "description"
@@ -80,21 +79,21 @@ Dialog {
                     variantComboBox.model = keyboardData.layouts[currentIndex].variants;
                 }
 
-                Layout.minimumWidth: FluidControls.Units.gu(15)
+                Layout.minimumWidth: Fluid.Units.gu(15)
                 Layout.fillWidth: true
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Variant:")
 
                 Layout.alignment: Qt.AlignRight
             }
 
-            ComboBox {
+            Fluid.ComboBox {
                 id: variantComboBox
                 textRole: "description"
 
-                Layout.minimumWidth: FluidControls.Units.gu(15)
+                Layout.minimumWidth: Fluid.Units.gu(15)
                 Layout.fillWidth: true
             }
         }

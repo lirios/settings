@@ -23,27 +23,26 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings
 
 ModulePage {
-    header: ToolBar {
+    header: Fluid.ToolBar {
         height: bar.height
 
-        TabBar {
+        Fluid.TabBar {
             id: bar
             width: parent.width
 
-            TabButton {
+            Fluid.TabButton {
                 text: qsTr("Shortcuts")
             }
 
-            TabButton {
+            Fluid.TabButton {
                 text: qsTr("Behavior")
             }
 
-            TabButton {
+            Fluid.TabButton {
                 text: qsTr("Layout")
             }
         }
@@ -53,8 +52,8 @@ ModulePage {
         anchors.fill: parent
         currentIndex: bar.currentIndex
 
-        FluidControls.Placeholder {
-            icon.source: FluidControls.Utils.iconUrl("alert/warning")
+        Fluid.Placeholder {
+            icon.source: Fluid.Utils.iconUrl("alert/warning")
             text: "Not implemented yet"
         }
 

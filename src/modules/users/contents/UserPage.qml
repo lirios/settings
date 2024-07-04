@@ -23,9 +23,8 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings
 import Liri.Settings.Users
 import QtAccountsService
@@ -50,17 +49,17 @@ ModulePage {
         id: account
     }
 
-    FluidControls.AlertDialog {
+    Fluid.AlertDialog {
         id: errorDialog
         standardButtons: Dialog.Ok
         width: 400
     }
 
-    FluidControls.SnackBar {
+    Fluid.SnackBar {
         id: snack
     }
 
-    ScrollView {
+    Fluid.ScrollView {
         anchors.fill: parent
         clip: true
 
@@ -71,18 +70,20 @@ ModulePage {
                 Control {
                     width: parent.width
                     height: contentItem.implicitHeight + topPadding + bottomPadding
-                    padding: FluidControls.Units.smallSpacing * 2
+                    padding: Fluid.Units.smallSpacing * 2
 
                     contentItem: RowLayout {
-                        spacing: FluidControls.Units.smallSpacing * 2
+                        spacing: Fluid.Units.smallSpacing * 2
 
                         PhotoPicker {
                             id: photo
                             enabled: isCurrentUser || modulePage.unlocked
-                            onFileSelected: account.iconFileName = fileName.replace("file://", "")
+                            onFileSelected: (fileName) => {
+                                account.iconFileName = fileName.replace("file://", "");
+                            }
                         }
 
-                        TextField {
+                        Fluid.TextField {
                             id: realNameField
                             placeholderText: qsTr("Full name")
                             focus: true
@@ -95,9 +96,9 @@ ModulePage {
                     }
                 }
 
-                FluidControls.ListItem {
+                Fluid.ListItem {
                     text: qsTr("Account type")
-                    rightItem: ComboBox {
+                    rightItem: Fluid.ComboBox {
                         id: accountTypeCombo
                         anchors.verticalCenter: parent.verticalCenter
                         model: [qsTr("Standard"), qsTr("Administrator")]
@@ -107,9 +108,9 @@ ModulePage {
                     }
                 }
 
-                FluidControls.ListItem {
+                Fluid.ListItem {
                     text: qsTr("Automatic login")
-                    rightItem: Switch {
+                    rightItem: Fluid.Switch {
                         id: automaticLoginSwitch
                         anchors.verticalCenter: parent.verticalCenter
                         enabled: modulePage.unlocked
@@ -126,33 +127,33 @@ ModulePage {
                 Control {
                     width: parent.width
                     height: contentItem.implicitHeight + topPadding + bottomPadding
-                    padding: FluidControls.Units.smallSpacing * 2
+                    padding: Fluid.Units.smallSpacing * 2
 
                     contentItem: ColumnLayout {
-                        spacing: FluidControls.Units.smallSpacing * 2
+                        spacing: Fluid.Units.smallSpacing * 2
 
-                        TextField {
+                        Fluid.TextField {
                             id: newPasswordField1
                             placeholderText: qsTr("New password")
-                            echoMode: TextField.Password
+                            echoMode: Fluid.TextField.Password
 
                             Layout.fillWidth: true
                         }
 
-                        TextField {
+                        Fluid.TextField {
                             id: newPasswordField2
                             placeholderText: qsTr("Verify new password")
-                            echoMode: TextField.Password
+                            echoMode: Fluid.TextField.Password
 
                             Layout.fillWidth: true
                         }
 
-                        DialogButtonBox {
+                        Fluid.DialogButtonBox {
                             alignment: Qt.AlignRight
 
                             Layout.fillWidth: true
 
-                            Button {
+                            Fluid.Button {
                                 text: qsTr("Change")
                                 flat: true
                                 enabled: newPasswordField1.text && newPasswordField2.text

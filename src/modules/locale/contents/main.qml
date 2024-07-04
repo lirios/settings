@@ -22,8 +22,7 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import QtGSettings
 import Liri.Settings
 import Liri.Settings.Locale
@@ -48,7 +47,7 @@ ModulePage {
     ModuleContainer {
         width: page.width
 
-        FluidControls.ListItem {
+        Fluid.ListItem {
             text: qsTr("Language")
             valueText: {
                 if (localeSettings.language)
@@ -59,7 +58,7 @@ ModulePage {
             onClicked: langDialog.open()
         }
 
-        FluidControls.ListItem {
+        Fluid.ListItem {
             text: qsTr("Formats")
             valueText: {
                 if (localeSettings.region)

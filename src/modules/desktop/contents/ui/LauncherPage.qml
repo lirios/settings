@@ -24,10 +24,10 @@
  * $END_LICENSE$
  ***************************************************************************/
 
-import QtQuick 2.1
-import QtQuick.Controls 1.0
-import QtQuick.Layouts 1.0
-import QtGSettings.Desktop 0.1
+import QtQuick
+import QtQuick.Layouts
+import QtGSettings
+import Fluid as Fluid
 
 Item {
     property variant stackView
@@ -46,23 +46,23 @@ Item {
         GridLayout {
             columns: 2
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Icon Size:")
                 horizontalAlignment: Qt.AlignRight
             }
 
-            ComboBox {
+            Fluid.ComboBox {
                 model: [ qsTr("Small"), qsTr("Medium"), qsTr("Large"), qsTr("Huge") ]
                 currentIndex: settings.iconSize
                 onCurrentIndexChanged: settings.iconSize = currentIndex
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Alignment:")
                 horizontalAlignment: Qt.AlignRight
             }
 
-            ComboBox {
+            Fluid.ComboBox {
                 model: [ qsTr("Left"), qsTr("Right"), qsTr("Bottom") ]
                 currentIndex: settings.alignment
                 onCurrentIndexChanged: settings.alignment = currentIndex

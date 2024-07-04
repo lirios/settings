@@ -24,8 +24,7 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings
 import QtAccountsService
 
@@ -66,7 +65,7 @@ ModulePage {
         id: addUserDialog
     }
 
-    ScrollView {
+    Fluid.ScrollView {
         anchors.fill: parent
         clip: true
 
@@ -124,8 +123,8 @@ ModulePage {
                     }
                 }
 
-                FluidControls.ListItem {
-                    icon.source: FluidControls.Utils.iconUrl("content/add")
+                Fluid.ListItem {
+                    icon.source: Fluid.Utils.iconUrl("content/add")
                     text: qsTr("Add user...")
                     enabled: modulePage.unlocked
                     onClicked: addUserDialog.open()

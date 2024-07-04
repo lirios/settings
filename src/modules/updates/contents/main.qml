@@ -4,8 +4,7 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import QtGSettings
 import Liri.Settings
 import Liri.Settings.Updates
@@ -14,8 +13,8 @@ ModulePage {
     id: page
 
     actions: [
-        FluidControls.Action {
-            icon.source: FluidControls.Utils.iconUrl("action/system_update_alt")
+        Fluid.Action {
+            icon.source: Fluid.Utils.iconUrl("action/system_update_alt")
             text: qsTr("Check for updates")
             toolTip: qsTr("Check if there are new updates available")
             visible: page.state === "updated"
@@ -81,13 +80,13 @@ ModulePage {
 
         anchors.fill: parent
 
-        FluidControls.Placeholder {
-            icon.source: FluidControls.Utils.iconUrl("action/update_disabled")
+        Fluid.Placeholder {
+            icon.source: Fluid.Utils.iconUrl("action/update_disabled")
             text: qsTr("Updates are disable on this device")
         }
 
-        FluidControls.Placeholder {
-            icon.source: FluidControls.Utils.iconUrl("device/system_security_update_good")
+        Fluid.Placeholder {
+            icon.source: Fluid.Utils.iconUrl("device/system_security_update_good")
             text: qsTr("Your device is up to date!")
         }
 

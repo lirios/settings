@@ -23,9 +23,8 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtGSettings
-import Fluid.Controls
+import Fluid as Fluid
 import Liri.Settings
 
 ModulePage {
@@ -43,7 +42,7 @@ ModulePage {
         schema.path: "/io/liri/desktop/interface/"
     }
 
-    ScrollView {
+    Fluid.ScrollView {
         anchors.fill: parent
         clip: true
 
@@ -52,18 +51,18 @@ ModulePage {
                 title: qsTr("Typing")
                 width: page.width
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Repeat Keys")
-                    rightItem: Switch {
+                    rightItem: Fluid.Switch {
                         id: repeatKeysSwitch
                         anchors.centerIn: parent
                         onCheckedChanged: keyboardSettings.repeat = checked
                     }
                 }
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Delay")
-                    rightItem: Slider {
+                    rightItem: Fluid.Slider {
                         id: inputIntervalSlider
                         anchors.centerIn: parent
                         stepSize: 1
@@ -73,9 +72,9 @@ ModulePage {
                     }
                 }
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Speed")
-                    rightItem: Slider {
+                    rightItem: Fluid.Slider {
                         id: autoRepeatRateSlider
                         anchors.centerIn: parent
                         stepSize: 1
@@ -90,17 +89,17 @@ ModulePage {
                 title: qsTr("Cursor")
                 width: page.width
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Cursor Blinking")
-                    rightItem: Switch {
+                    rightItem: Fluid.Switch {
                         id: cursorBlinkingSwitch
                         anchors.centerIn: parent
                     }
                 }
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Speed")
-                    rightItem: Slider {
+                    rightItem: Fluid.Slider {
                         id: cursorFlashTimeSlider
                         anchors.centerIn: parent
                         stepSize: 1
@@ -110,9 +109,9 @@ ModulePage {
                     }
                 }
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Timeout")
-                    rightItem: Slider {
+                    rightItem: Fluid.Slider {
                         id: cursorFlashTimeoutSlider
                         anchors.centerIn: parent
                         stepSize: 1
@@ -127,9 +126,9 @@ ModulePage {
                 title: qsTr("Input Sources")
                 width: page.width
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Virtual Keyboard")
-                    rightItem: Switch {
+                    rightItem: Fluid.Switch {
                         id: virtualKeyboardSwitch
                         onCheckedChanged: uiSettings.inputMethod = checked ? "qtvirtualkeyboard" : ""
                     }

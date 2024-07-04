@@ -23,11 +23,11 @@
  ***************************************************************************/
 
 import QtQuick
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
-FluidControls.ListItem {
+Fluid.ListItem {
     text: title
-    icon.source: FluidControls.Utils.iconUrl(model.iconName)
+    icon.source: Fluid.Utils.iconUrl(model.iconName)
 
     onClicked: {
         if (!model.mainScriptUrl)

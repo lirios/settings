@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings
 import Liri.Settings.Updates
 
@@ -12,11 +11,11 @@ ModuleContainer {
     title: qsTr("Updates available")
     width: page.width
 
-    FluidControls.ListItem {
-        icon.source: FluidControls.Utils.iconUrl("device/system_security_update_warning")
+    Fluid.ListItem {
+        icon.source: Fluid.Utils.iconUrl("device/system_security_update_warning")
         text: qsTr("Version %1").arg(softwareUpdate.version)
         subText: softwareUpdate.information
-        rightItem: Button {
+        rightItem: Fluid.Button {
             flat: true
             text: qsTr("Update")
 

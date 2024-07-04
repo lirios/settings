@@ -22,13 +22,12 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Layouts
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Display as CppDisplay
 
-Dialog {
+Fluid.Dialog {
     id: detailsDialog
 
     property int number: 0
@@ -38,11 +37,11 @@ Dialog {
     property real aspectRatio: 1.0
     property alias aspectRatioString: aspectRatioLabel.text
 
-    parent: ApplicationWindow.window.contentItem
+    parent: Fluid.ApplicationWindow.window.contentItem
     modal: true
     x: (parent.width - detailsDialog.width) / 2
     y: (parent.height - detailsDialog.height) / 2
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: Fluid.Dialog.Ok | Fluid.Dialog.Cancel
 
     onAccepted: {
         var newTransform = CppDisplay.OutputsModel.TransformNormal;
@@ -61,7 +60,7 @@ Dialog {
 
     ColumnLayout {
         id: detailsLayout
-        spacing: FluidControls.Units.smallSpacing
+        spacing: Fluid.Units.smallSpacing
 
         OutputPreview {
             outputId: number
@@ -74,37 +73,37 @@ Dialog {
         Row {
             spacing: 0
 
-            ToolButton {
+            Fluid.ToolButton {
                 id: transform90Button
 
-                ToolTip.text: qsTr("Rotate counterclockwise by 90\xb0")
-                ToolTip.visible: hovered
+                Fluid.ToolTip.text: qsTr("Rotate counterclockwise by 90\xb0")
+                Fluid.ToolTip.visible: hovered
 
-                icon.source: FluidControls.Utils.iconUrl("image/rotate_left")
+                icon.source: Fluid.Utils.iconUrl("image/rotate_left")
                 checkable: true
                 checked: model.transform === CppDisplay.OutputsModel.Transform90
                 autoExclusive: true
             }
 
-            ToolButton {
+            Fluid.ToolButton {
                 id: transform180Button
 
-                ToolTip.text: qsTr("Rotate by 180\xb0")
-                ToolTip.visible: hovered
+                Fluid.ToolTip.text: qsTr("Rotate by 180\xb0")
+                Fluid.ToolTip.visible: hovered
 
-                icon.source: FluidControls.Utils.iconUrl("image/flip")
+                icon.source: Fluid.Utils.iconUrl("image/flip")
                 checkable: true
                 checked: model.transform === CppDisplay.OutputsModel.Transform180
                 autoExclusive: true
             }
 
-            ToolButton {
+            Fluid.ToolButton {
                 id: transform270Button
 
-                ToolTip.text: qsTr("Rotate clockwise by 90\xb0")
-                ToolTip.visible: hovered
+                Fluid.ToolTip.text: qsTr("Rotate clockwise by 90\xb0")
+                Fluid.ToolTip.visible: hovered
 
-                icon.source: FluidControls.Utils.iconUrl("image/rotate_right")
+                icon.source: Fluid.Utils.iconUrl("image/rotate_right")
                 checkable: true
                 checked: model.transform === CppDisplay.OutputsModel.Transform270
                 autoExclusive: true
@@ -116,50 +115,50 @@ Dialog {
         GridLayout {
             rows: 3
             columns: 2
-            rowSpacing: FluidControls.Units.smallSpacing
-            columnSpacing: FluidControls.Units.smallSpacing
+            rowSpacing: Fluid.Units.smallSpacing
+            columnSpacing: Fluid.Units.smallSpacing
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Size:")
                 visible: diagonalSizeLabel.visible
                 opacity: 0.8
                 horizontalAlignment: Qt.AlignRight
 
-                Layout.minimumWidth: FluidControls.Units.gu(6)
+                Layout.minimumWidth: Fluid.Units.gu(6)
             }
 
-            Label {
+            Fluid.Label {
                 id: diagonalSizeLabel
                 visible: text != ""
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Aspect Ratio:")
                 visible: aspectRatioLabel.visible
                 opacity: 0.8
                 horizontalAlignment: Qt.AlignRight
 
-                Layout.minimumWidth: FluidControls.Units.gu(6)
+                Layout.minimumWidth: Fluid.Units.gu(6)
             }
 
-            Label {
+            Fluid.Label {
                 id: aspectRatioLabel
                 visible: text != ""
             }
 
-            Label {
+            Fluid.Label {
                 text: qsTr("Resolution:")
                 opacity: 0.8
                 horizontalAlignment: Qt.AlignRight
 
-                Layout.minimumWidth: FluidControls.Units.gu(6)
+                Layout.minimumWidth: Fluid.Units.gu(6)
             }
 
-            ComboBox {
+            Fluid.ComboBox {
                 id: modesCombo
                 textRole: "name"
 
-                Layout.minimumWidth: FluidControls.Units.gu(12)
+                Layout.minimumWidth: Fluid.Units.gu(12)
             }
 
             Layout.alignment: Qt.AlignTop | Qt.AlignHCenter

@@ -4,8 +4,7 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Updates
 
 Item {
@@ -16,13 +15,13 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
 
-        FluidControls.DialogLabel {
+        Fluid.DialogLabel {
             id: label
 
             Layout.alignment: Qt.AlignHCenter
         }
 
-        ProgressBar {
+        Fluid.ProgressBar {
             id: progressBar
 
             Layout.fillWidth: true
@@ -34,7 +33,7 @@ Item {
             indeterminate: true
         }
 
-        Button {
+        Fluid.Button {
             Layout.alignment: Qt.AlignHCenter
 
             text: qsTr("Cancel")

@@ -23,18 +23,17 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Users
 import QtAccountsService
 
-Dialog {
+Fluid.Dialog {
     id: addUserDialog
 
     x: (parent.width - width) / 2
     y: (parent.height - height) / 2
 
-    parent: ApplicationWindow.contentItem
+    parent: Fluid.ApplicationWindow.contentItem
     modal: true
 
     onRejected: clearFields()
@@ -67,16 +66,16 @@ Dialog {
         }
     }
 
-    footer: DialogButtonBox {
-        Button {
+    footer: Fluid.DialogButtonBox {
+        Fluid.Button {
             text: qsTr("Cancel")
             flat: true
             onClicked: addUserDialog.reject()
 
-            DialogButtonBox.buttonRole: DialogButtonBox.Cancel
+            Fluid.DialogButtonBox.buttonRole: Fluid.DialogButtonBox.Cancel
         }
 
-        Button {
+        Fluid.Button {
             id: okButton
             text: qsTr("OK")
             flat: true
@@ -93,13 +92,13 @@ Dialog {
                     addUserDialog.accept();
             }
 
-            DialogButtonBox.buttonRole: DialogButtonBox.Ok
+            Fluid.DialogButtonBox.buttonRole: Fluid.DialogButtonBox.Ok
         }
     }
 
     ColumnLayout {
         RowLayout {
-            Label {
+            Fluid.Label {
                 text: qsTr("Account type")
             }
 
@@ -107,7 +106,7 @@ Dialog {
                 Layout.fillWidth: true
             }
 
-            ComboBox {
+            Fluid.ComboBox {
                 id: accountTypeCombo
                 model: [qsTr("Standard"), qsTr("Administrator")]
 
@@ -116,7 +115,7 @@ Dialog {
             }
         }
 
-        TextField {
+        Fluid.TextField {
             id: realNameField
             placeholderText: qsTr("Full name")
             focus: true
@@ -124,7 +123,7 @@ Dialog {
             Layout.fillWidth: true
         }
 
-        TextField {
+        Fluid.TextField {
             id: userNameField
             placeholderText: qsTr("User name")
 
@@ -132,37 +131,37 @@ Dialog {
         }
 
         ColumnLayout {
-            RadioButton {
+            Fluid.RadioButton {
                 id: setPasswordLater
                 text: qsTr("Allow user to set a password at the next login")
                 checked: true
             }
 
-            RadioButton {
+            Fluid.RadioButton {
                 id: setPasswordNow
                 text: qsTr("Set a password now")
             }
 
-            RadioButton {
+            Fluid.RadioButton {
                 id: noPassword
                 text: qsTr("No password")
             }
         }
 
-        TextField {
+        Fluid.TextField {
             id: passwordField1
             placeholderText: qsTr("New password")
-            echoMode: TextField.Password
+            echoMode: Fluid.TextField.Password
             enabled: setPasswordNow.checked
             visible: !noPassword.checked
 
             Layout.fillWidth: true
         }
 
-        TextField {
+        Fluid.TextField {
             id: passwordField2
             placeholderText: qsTr("Verify new password")
-            echoMode: TextField.Password
+            echoMode: Fluid.TextField.Password
             enabled: setPasswordNow.checked
             visible: !noPassword.checked
 

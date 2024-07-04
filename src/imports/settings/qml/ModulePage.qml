@@ -24,10 +24,9 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
-FluidControls.Page {
+Fluid.Page {
     id: page
 
     property bool needsAuthorization: false
@@ -36,8 +35,8 @@ FluidControls.Page {
     signal unlockRequested()
 
     actions: [
-        FluidControls.Action {
-            icon.source: FluidControls.Utils.iconUrl("action/lock_open")
+        Fluid.Action {
+            icon.source: Fluid.Utils.iconUrl("action/lock_open")
             text: qsTr("Unlock")
             toolTip: qsTr("Dialog is locked, click to unlock")
             visible: needsAuthorization && !unlocked

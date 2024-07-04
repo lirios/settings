@@ -23,9 +23,8 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls
+import Fluid as Fluid
 import Liri.Settings
 import Liri.Settings.Display as CppDisplay
 
@@ -43,7 +42,7 @@ ModulePage {
         Repeater {
             model: outputsModel
 
-            ListItem {
+            Fluid.ListItem {
                 DetailsDialog {
                     id: detailsDialog
                 }

@@ -22,8 +22,7 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
-import Fluid.Controls
+import Fluid as Fluid
 
 Rectangle {
     property int outputId
@@ -41,7 +40,7 @@ Rectangle {
         width: label.paintedWidth + Units.largeSpacing
         height: width
 
-        BodyLabel {
+        Fluid.BodyLabel {
             id: label
             anchors {
                 centerIn: parent

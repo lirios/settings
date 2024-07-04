@@ -23,16 +23,15 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls
+import Fluid as Fluid
 import QtGSettings
 import Liri.Settings
 
 ModulePage {
     id: page
 
-    ScrollView {
+    Fluid.ScrollView {
         anchors.fill: parent
         clip: true
 
@@ -41,12 +40,12 @@ ModulePage {
                 title: qsTr("Desktop")
                 width: page.width
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Transparent app shelf")
 
                     onClicked: appShelfSwitch.checked = !appShelfSwitch.checked
 
-                    rightItem: Switch {
+                    rightItem: Fluid.Switch {
                         id: appShelfSwitch
 
                         anchors.centerIn: parent
@@ -61,7 +60,7 @@ ModulePage {
                     }
                 }
 
-                ListItem {
+                Fluid.ListItem {
                     text: qsTr("Accent color")
                     //tintColor: "transparent"
 
@@ -78,7 +77,7 @@ ModulePage {
                     }
                 }
 
-                Popup {
+                Fluid.Popup {
                     id: colorPicker
                     //title: "Accent Color"
                     x: (parent.width - width) / 2
@@ -126,7 +125,7 @@ ModulePage {
                 title: "Lockscreen"
                 width: page.width
 
-                ListItem {
+                Fluid.ListItem {
                     text: "Nothing here yet"
                     enabled: false
                 }
@@ -136,7 +135,7 @@ ModulePage {
                 title: "Screen saver"
                 width: page.width
 
-                ListItem {
+                Fluid.ListItem {
                     text: "Nothing here yet"
                     enabled: false
                 }

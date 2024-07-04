@@ -24,29 +24,29 @@
  * $END_LICENSE$
  ***************************************************************************/
 
-import QtQuick 2.1
-import QtQuick.Controls 1.0
-import QtQuick.Layouts 1.0
-import QtGSettings.Desktop 0.1
+import QtQuick
+import QtQuick.Layouts
+import QtGSettings
+import Fluid as Fluid
 
 Item {
-    TabView {
+    Fluid.TabView {
         anchors {
             fill: parent
             margins: 11
         }
 
-        Tab {
+        Fluid.Tab {
             title: qsTr("Launcher")
 
             LauncherPage {}
         }
 
-        Tab {
+        Fluid.Tab {
             title: qsTr("Hot Corners")
 
             ColumnLayout {
-                Label {
+                Fluid.Label {
                     text: "Not yet implemented"
 
                     Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter

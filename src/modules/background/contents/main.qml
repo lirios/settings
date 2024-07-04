@@ -22,10 +22,9 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Layouts
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings
 import QtGSettings
 
@@ -44,7 +43,7 @@ ModulePage {
         schema.path: "/io/liri/desktop/lockscreen/"
     }
 
-    Pane {
+    Fluid.Pane {
         anchors.centerIn: parent
 
         padding: 0

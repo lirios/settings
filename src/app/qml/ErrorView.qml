@@ -23,9 +23,8 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
 Item {
     property string moduleTitle
@@ -35,15 +34,15 @@ Item {
         anchors.centerIn: parent
         width: parent.width - 32
 
-        FluidControls.Icon {
-            source: FluidControls.Utils.iconUrl("alert/warning")
+        Fluid.Icon {
+            source: Fluid.Utils.iconUrl("alert/warning")
             size: 96
             color: Material.color(Material.Red)
 
             Layout.alignment: Qt.AlignHCenter
         }
 
-        FluidControls.TitleLabel {
+        Fluid.TitleLabel {
             text: qsTr("Error loading \"%1\"").arg(moduleTitle)
             color: Material.secondaryTextColor
             horizontalAlignment: Qt.AlignHCenter
@@ -51,7 +50,7 @@ Item {
             Layout.fillWidth: true
         }
 
-        FluidControls.SubheadingLabel {
+        Fluid.SubheadingLabel {
             id: messageLabel
             color: Material.secondaryTextColor
             horizontalAlignment: Qt.AlignHCenter

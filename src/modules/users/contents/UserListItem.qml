@@ -24,38 +24,37 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
-FluidControls.ListItem {
+Fluid.ListItem {
     property alias iconSource: image.source
     property bool isAdminUser
     property bool isCurrentUser
 
     signal removeUserRequested(bool removeFiles)
 
-    FluidControls.AlertDialog {
+    Fluid.AlertDialog {
         id: deleteDialog
 
-        parent: ApplicationWindow.contentItem
+        parent: Fluid.ApplicationWindow.contentItem
         title: qsTr("Do you want to keep %1's files?").arg(subText)
         text: qsTr("It is possible to keep the home directory, mail spool and " +
                    "temporary files around when deleting a user account.")
         width: 400
 
-        footer: DialogButtonBox {
-            standardButtons: DialogButtonBox.Yes | DialogButtonBox.No | DialogButtonBox.Cancel
+        footer: Fluid.DialogButtonBox {
+            standardButtons: Fluid.DialogButtonBox.Yes | Fluid.DialogButtonBox.No | Fluid.DialogButtonBox.Cancel
             onClicked: {
-                if (button === standardButton(DialogButtonBox.Yes))
+                if (button === standardButton(Fluid.DialogButtonBox.Yes))
                     removeUserRequested(false);
-                else if (button === standardButton(DialogButtonBox.No))
+                else if (button === standardButton(Fluid.DialogButtonBox.No))
                     removeUserRequested(true);
             }
         }
     }
 
     leftItem: [
-        FluidControls.CircleImage {
+        Fluid.CircleImage {
             id: image
 
             anchors.centerIn: parent
@@ -71,8 +70,8 @@ FluidControls.ListItem {
             }
         },
 
-        FluidControls.Icon {
-            source: FluidControls.Utils.iconUrl("action/account_circle")
+        Fluid.Icon {
+            source: Fluid.Utils.iconUrl("action/account_circle")
             visible: !image.visible
             anchors.centerIn: parent
             size: 40
@@ -82,22 +81,22 @@ FluidControls.ListItem {
     rightItem: RowLayout {
         anchors.centerIn: parent
 
-        FluidControls.Icon {
-            source: FluidControls.Utils.iconUrl("action/verified_user")
+        Fluid.Icon {
+            source: Fluid.Utils.iconUrl("action/verified_user")
             visible: isAdminUser
 
             Layout.alignment: Qt.AlignVCenter
         }
 
-        ToolButton {
-            icon.source: FluidControls.Utils.iconUrl("content/remove_circle")
+        Fluid.ToolButton {
+            icon.source: Fluid.Utils.iconUrl("content/remove_circle")
             enabled: modulePage.unlocked
             visible: !isCurrentUser
             onClicked: deleteDialog.open()
 
-            ToolTip.text: qsTr("Remove user")
-            ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
-            ToolTip.visible: hovered
+            Fluid.ToolTip.text: qsTr("Remove user")
+            Fluid.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+            Fluid.ToolTip.visible: hovered
 
             Layout.alignment: Qt.AlignVCenter
         }

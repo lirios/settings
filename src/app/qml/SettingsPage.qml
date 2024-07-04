@@ -22,7 +22,7 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
+import Fluid as Fluid
 import Liri.Settings
 
 ModulePage {
@@ -30,7 +30,7 @@ ModulePage {
 
     title: qsTr("Settings")
 
-    ScrollView {
+    Fluid.ScrollView {
         anchors.fill: parent
         clip: true
 

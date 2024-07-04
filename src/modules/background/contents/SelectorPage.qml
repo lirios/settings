@@ -22,25 +22,25 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Fluid as Fluid
 import Liri.Settings
 
 ModulePage {
     property var currentSettings: null
 
-    header: ToolBar {
+    header: Fluid.ToolBar {
         height: bar.height
 
-        TabBar {
+        Fluid.TabBar {
             id: bar
             width: parent.width
 
-            TabButton {
+            Fluid.TabButton {
                 text: qsTr("Wallpaper")
             }
 
-            TabButton {
+            Fluid.TabButton {
                 text: qsTr("Color")
             }
         }

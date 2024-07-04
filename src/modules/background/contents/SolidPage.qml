@@ -23,9 +23,8 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings.Background
 
 Item {
@@ -34,7 +33,7 @@ Item {
     // Cached settings
     property color primaryColor
 
-    ScrollView {
+    Fluid.ScrollView {
         id: scrollView
 
         anchors.fill: parent
@@ -89,13 +88,13 @@ Item {
                     color: Material.accent
                     visible: gridView.currentIndex === index && settings.mode === "solid"
 
-                    FluidControls.Icon {
+                    Fluid.Icon {
                         anchors.centerIn: parent
-                        source: FluidControls.Utils.iconUrl("navigation/check")
+                        source: Fluid.Utils.iconUrl("navigation/check")
                         size: 32
                         color: Material.foreground
 
-                        Material.theme: FluidControls.Color.isDarkColor(parent.color) ? Material.Dark : Material.Light
+                        Material.theme: Fluid.Color.isDarkColor(parent.color) ? Material.Dark : Material.Light
                     }
                 }
             }

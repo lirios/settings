@@ -23,13 +23,11 @@
 
 import QtQuick
 import QtQuick.Window
-import QtQuick.Controls
 import QtQuick.Controls.Material
-import Fluid.Core as FluidCore
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 import Liri.Settings
 
-FluidControls.ApplicationWindow {
+Fluid.ApplicationWindow {
     id: window
 
     readonly property bool wideAspectRatio: width >= height
@@ -37,7 +35,7 @@ FluidControls.ApplicationWindow {
     title: qsTr("Settings")
     width: 800
     height: 600
-    visibility: FluidCore.Device.isMobile ? Window.Maximized : Window.Windowed
+    visibility: Fluid.Device.isMobile ? Window.Maximized : Window.Windowed
     visible: true
 
     Material.accent: Material.Blue

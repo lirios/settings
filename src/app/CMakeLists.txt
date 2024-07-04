@@ -15,7 +15,7 @@ set(_sources
     ${LiriSettings_QM_FILES}
 )
 
-add_executable(LiriSettings ${_sources})
+qt6_add_executable(LiriSettings ${_sources})
 
 qt6_add_qml_module(LiriSettings
     URI settings

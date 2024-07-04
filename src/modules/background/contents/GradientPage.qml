@@ -23,8 +23,7 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Fluid.Controls
+import Fluid as Fluid
 
 Item {
     property var settings: null
@@ -37,7 +36,7 @@ Item {
     RowLayout {
         anchors.centerIn: parent
 
-        ComboBox {
+        Fluid.ComboBox {
             model: [
                 qsTr("Horizontal"),
                 qsTr("Vertical")

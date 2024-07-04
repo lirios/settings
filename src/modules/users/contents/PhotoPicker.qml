@@ -21,10 +21,10 @@
  * $END_LICENSE$
  ***************************************************************************/
 
+import QtCore
 import QtQuick
-import QtQuick.Controls
 import Qt.labs.platform as LabsPlatform
-import Fluid.Controls as FluidControls
+import Fluid as Fluid
 
 Item {
     id: photoPicker
@@ -33,18 +33,19 @@ Item {
 
     signal fileSelected(string fileName)
 
-    width: FluidControls.Units.iconSizes.large
+    width: Fluid.Units.iconSizes.large
     height: width
 
     Image {
         id: image
         anchors.fill: parent
+        source: fileDialog.file
         visible: status == Image.Ready
     }
 
-    FluidControls.Icon {
+    Fluid.Icon {
         anchors.fill: parent
-        source: FluidControls.Utils.iconUrl("action/account_circle")
+        source: Fluid.Utils.iconUrl("action/account_circle")
         size: parent.width
         visible: !image.visible
     }
@@ -56,7 +57,7 @@ Item {
 
     LabsPlatform.FileDialog {
         id: fileDialog
-        folder: LabsPlatform.StandardPaths.writableLocation(LabsPlatform.StandardPaths.PicturesLocation)
+        folder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
         nameFilters: ["Pictures (*.png *.jpg *.gif)"]
         onFileChanged: {
             image.source = currentFile;
@@ -64,13 +65,13 @@ Item {
         }
     }
 
-    Menu {
+    Fluid.Menu {
         id: menu
 
         x: image.width
         y: image.height
 
-        MenuItem {
+        Fluid.MenuItem {
             text: qsTr("Browse...")
             onTriggered: fileDialog.open()
         }

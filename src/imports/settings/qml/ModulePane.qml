@@ -23,10 +23,10 @@
  ***************************************************************************/
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Controls.Material
+import Fluid as Fluid
 
-Pane {
+Fluid.Pane {
     padding: 0
 
     Material.background: "white"
